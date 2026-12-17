@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101828;
+  --color-ink-soft: #475467;
+  --color-paper: #f8fafc;
+  --color-line: #e4e7ec;
+  --color-line-strong: #7a8699;
+  --color-brand: #3346c4;
+  --color-brand-strong: #2938a3;
+  --color-brand-soft: #eef1ff;
+  --color-brand-deep: #1d2a6e;
+  --color-accent: #b45309;
+  --color-accent-soft: #fde68a;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --shadow-lift: 0 24px 60px -32px rgb(16 24 40 / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-question-in {
+  animation: question-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-question-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
